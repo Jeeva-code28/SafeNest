@@ -1,0 +1,20 @@
+# Secrets & credentials
+.env
+*.env.local
+backend/secrets/
+**/firebase-service-account.json
+*-firebase-adminsdk-*.json
+*.jks
+*.keystore
+*.p12
+frontend/android/key.properties
+frontend/android/app/google-services.json
+frontend/lib/firebase_options.dart
+
+# Local databases & caches
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+.pytest_cache/
+.venv/

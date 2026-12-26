@@ -1,0 +1,15 @@
+# SafeNest HTTPS reverse proxy (Caddy).
+# Set API_DOMAIN in backend/.env to your real domain (e.g. api.safenest.example.com)
+# for automatic Let's Encrypt TLS certificates, or leave "localhost" for local HTTPS.
+{$API_DOMAIN:localhost} {
+	encode gzip
+
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	reverse_proxy api:8000
+}

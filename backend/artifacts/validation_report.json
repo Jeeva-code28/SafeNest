@@ -1,0 +1,73 @@
+{
+  "evaluation_protocol": "separate_validation_dataset",
+  "raw_rows": 120960,
+  "total_windows": 24187,
+  "worn_windows": 24099,
+  "class_counts_all_windows": {
+    "Safe": 23851,
+    "Warning": 262,
+    "Emergency": 74
+  },
+  "class_counts_worn_windows": {
+    "Safe": 23851,
+    "Warning": 174,
+    "Emergency": 74
+  },
+  "classification_report": {
+    "Safe": {
+      "precision": 0.998979418268413,
+      "recall": 0.9849482202004108,
+      "f1-score": 0.9919142018705006,
+      "support": 23851.0
+    },
+    "Warning": {
+      "precision": 0.3232758620689655,
+      "recall": 0.8620689655172413,
+      "f1-score": 0.4702194357366771,
+      "support": 174.0
+    },
+    "Emergency": {
+      "precision": 0.6218487394957983,
+      "recall": 1.0,
+      "f1-score": 0.7668393782383419,
+      "support": 74.0
+    },
+    "accuracy": 0.9841072243661563,
+    "macro avg": {
+      "precision": 0.6480346732777256,
+      "recall": 0.9490057285725507,
+      "f1-score": 0.7429910052818399,
+      "support": 24099.0
+    },
+    "weighted avg": {
+      "precision": 0.9929426495639904,
+      "recall": 0.9841072243661563,
+      "f1-score": 0.9874563228607464,
+      "support": 24099.0
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Safe",
+      "Warning",
+      "Emergency"
+    ],
+    "matrix": [
+      [
+        23492,
+        314,
+        45
+      ],
+      [
+        24,
+        150,
+        0
+      ],
+      [
+        0,
+        0,
+        74
+      ]
+    ]
+  }
+}

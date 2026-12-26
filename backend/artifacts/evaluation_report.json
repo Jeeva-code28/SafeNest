@@ -1,0 +1,88 @@
+{
+  "evaluation_protocol": "chronological_holdout",
+  "train_fraction": 0.8,
+  "raw_rows": 362880,
+  "total_windows": 72571,
+  "train_windows": 58056,
+  "test_windows": 14515,
+  "train_worn_windows": 57874,
+  "test_worn_windows": 14441,
+  "feature_columns": [
+    "hr_mean",
+    "hr_slope",
+    "hr_diff_from_baseline",
+    "spo2_min",
+    "temp_diff",
+    "acc_max",
+    "jerk_max",
+    "stillness_after_impact",
+    "geofence_distance",
+    "time_outside",
+    "speed",
+    "activity_code",
+    "hour",
+    "anomaly_score"
+  ],
+  "classes": [
+    "Safe",
+    "Warning",
+    "Emergency"
+  ],
+  "classification_report": {
+    "Safe": {
+      "precision": 0.9963122738658503,
+      "recall": 0.9988838507150332,
+      "f1-score": 0.9975964050579997,
+      "support": 14335.0
+    },
+    "Warning": {
+      "precision": 0.782608695652174,
+      "recall": 0.4444444444444444,
+      "f1-score": 0.5669291338582677,
+      "support": 81.0
+    },
+    "Emergency": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 25.0
+    },
+    "accuracy": 0.9940447337442005,
+    "macro avg": {
+      "precision": 0.5929736565060081,
+      "recall": 0.48110943171982584,
+      "f1-score": 0.5215085129720891,
+      "support": 14441.0
+    },
+    "weighted avg": {
+      "precision": 0.9933888061917312,
+      "recall": 0.9940447337442005,
+      "f1-score": 0.9934537584896438,
+      "support": 14441.0
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Safe",
+      "Warning",
+      "Emergency"
+    ],
+    "matrix": [
+      [
+        14319,
+        10,
+        6
+      ],
+      [
+        28,
+        36,
+        17
+      ],
+      [
+        25,
+        0,
+        0
+      ]
+    ]
+  }
+}

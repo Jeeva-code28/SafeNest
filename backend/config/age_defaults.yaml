@@ -1,0 +1,70 @@
+# Default Vital Sign Baselines by Age Group (Placeholder values)
+# ==============================================================================
+# Used for newly enrolled children before enough Safe windows accumulate.
+# To be reviewed and calibrated by a qualified pediatric medical expert.
+# ==============================================================================
+
+age_groups:
+  toddler:
+    min_age: 1
+    max_age: 3
+    hr_median: 112.0
+    hr_mad: 10.0
+    spo2_median: 98.0
+    spo2_mad: 0.7
+    temp_median: 36.4
+    temp_mad: 0.25
+  preschool:
+    min_age: 4
+    max_age: 5
+    hr_median: 100.0
+    hr_mad: 9.0
+    spo2_median: 98.2
+    spo2_mad: 0.7
+    temp_median: 36.4
+    temp_mad: 0.25
+  school_age:
+    min_age: 6
+    max_age: 9
+    hr_median: 88.0
+    hr_mad: 8.5
+    spo2_median: 98.4
+    spo2_mad: 0.6
+    temp_median: 36.3
+    temp_mad: 0.22
+  preteen:
+    min_age: 10
+    max_age: 12
+    hr_median: 79.0
+    hr_mad: 8.0
+    spo2_median: 98.5
+    spo2_mad: 0.6
+    temp_median: 36.3
+    temp_mad: 0.22
+
+# Activity multipliers/offsets applied to age-group default HR median when no
+# personal Safe windows exist yet for that (child, activity, time_bucket).
+activity_hr_offsets:
+  sleeping: -14.0
+  resting: -4.0
+  studying: 0.0
+  walking: 16.0
+  playing: 28.0
+  running: 42.0
+
+# Time-of-day buckets (24h local/simulated hour)
+time_buckets:
+  night: [22, 23, 0, 1, 2, 3, 4, 5]
+  morning: [6, 7, 8, 9, 10, 11]
+  afternoon: [12, 13, 14, 15, 16, 17]
+  evening: [18, 19, 20, 21]
+
+# Usual HR range = median +/- (usual_range_mad_multiplier * 1.4826 * MAD)
+usual_range_mad_multiplier: 2.0
+# Exponential/rolling update controls (Safe windows only)
+min_samples_for_personal_override: 6
+rolling_alpha: 0.12
+min_mad_floor:
+  hr: 3.0
+  spo2: 0.5
+  temp: 0.15
