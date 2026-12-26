@@ -26,6 +26,8 @@ class Settings(BaseSettings):
 
     # Firebase Authentication (server-side verification via firebase-admin)
     firebase_credentials_path: str = "secrets/firebase-service-account.json"
+    # Optional raw JSON string for PaaS hosts (Render/Railway/Koyeb) without mounted files
+    firebase_credentials_json: str = ""
     admin_email_allowlist: str = ""
 
     # OTP verification provider (Phase 2): "mock" (dev/tests) or "twilio_verify"

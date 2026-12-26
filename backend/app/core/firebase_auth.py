@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import logging
 import os
 import threading
@@ -36,10 +37,21 @@ def _ensure_firebase_app():
             return firebase_admin.get_app()
 
         settings = get_settings()
+        raw_json = (settings.firebase_credentials_json or "").strip()
         cred_path = settings.resolve_path(settings.firebase_credentials_path)
         env_cred = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS", "").strip()
 
-        if cred_path.exists():
+        if raw_json:
+            try:
+                cred_dict = json.loads(raw_json)
+            except json.JSONDecodeError as exc:
+                raise FirebaseAuthError(
+                    "FIREBASE_CREDENTIALS_JSON is not valid JSON."
+                ) from exc
+            cred = credentials.Certificate(cred_dict)
+            app = firebase_admin.initialize_app(cred)
+            logger.info("Initialized Firebase Admin using FIREBASE_CREDENTIALS_JSON env var.")
+        elif cred_path.exists():
             cred = credentials.Certificate(str(cred_path))
             app = firebase_admin.initialize_app(cred)
             logger.info("Initialized Firebase Admin using service account file: %s", cred_path.name)
@@ -50,8 +62,8 @@ def _ensure_firebase_app():
         else:
             raise FirebaseAuthError(
                 "Firebase Admin credentials are not configured on the server. "
-                "Place the service account JSON at backend/secrets/firebase-service-account.json "
-                "or set FIREBASE_CREDENTIALS_PATH."
+                "Set FIREBASE_CREDENTIALS_JSON, place the JSON at "
+                "backend/secrets/firebase-service-account.json, or set FIREBASE_CREDENTIALS_PATH."
             )
 
         _initialized = True
